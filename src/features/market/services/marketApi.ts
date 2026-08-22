@@ -10,7 +10,7 @@ export interface CoinMarket {
   total_volume: number;
 }
 
-const API_URL = "https://api.coingecko.com/api/v3";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export async function getMarketData(): Promise<CoinMarket[]> {
   const response = await fetch(

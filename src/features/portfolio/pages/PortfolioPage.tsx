@@ -1,4 +1,12 @@
-import { Button, Paper, Stack, TextField, Typography } from "@mui/material";
+import {
+  Button,
+  Paper,
+  Stack,
+  TextField,
+  Typography,
+  Card,
+  CardContent,
+} from "@mui/material";
 import { useState } from "react";
 
 import { usePortfolio } from "../hooks/usePortfolio";
@@ -76,232 +84,361 @@ function PortfolioPage() {
         gap: 3,
       }}
     >
-      <div>
-        <Typography variant="h4" sx={{ fontWeight: 600 }}>
+      {/* Header */}
+      <Stack
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 0.75,
+        }}
+      >
+        <Typography
+          variant="h4"
+          sx={{
+            fontWeight: 700,
+            fontSize: {
+              xs: "1.75rem",
+              md: "2.25rem",
+            },
+          }}
+        >
           Portfolio
         </Typography>
 
         <Typography
           sx={{
-            mt: 1,
             color: "text.secondary",
           }}
         >
-          Simulate your cryptocurrency portfolio.
+          Track your crypto holdings and portfolio performance.
         </Typography>
-      </div>
+      </Stack>
 
+      {/* Summary */}
       <Stack
         sx={{
           display: "grid",
           gridTemplateColumns: {
             xs: "1fr",
             sm: "repeat(2, 1fr)",
-            md: "repeat(4, 1fr)",
+            lg: "repeat(4, 1fr)",
           },
           gap: 2,
         }}
       >
-        <Paper sx={{ p: 2 }}>
-          <Typography
-            sx={{
-              color: "text.secondary",
-              mb: 1,
-            }}
-          >
-            Invested Value
-          </Typography>
+        <Card>
+          <CardContent>
+            <Typography variant="body2">Invested Value</Typography>
 
-          <Typography variant="h6" sx={{ fontWeight: 600 }}>
-            ${portfolioMetrics.investedValue.toLocaleString()}
-          </Typography>
-        </Paper>
+            <Typography
+              variant="h5"
+              sx={{
+                fontWeight: 700,
+                mt: 1,
+              }}
+            >
+              ${portfolioMetrics.investedValue.toLocaleString()}
+            </Typography>
+          </CardContent>
+        </Card>
 
-        <Paper sx={{ p: 2 }}>
-          <Typography
-            sx={{
-              color: "text.secondary",
-              mb: 1,
-            }}
-          >
-            Current Value
-          </Typography>
+        <Card>
+          <CardContent>
+            <Typography variant="body2">Current Value</Typography>
 
-          <Typography variant="h6" sx={{ fontWeight: 600 }}>
-            ${portfolioMetrics.currentValue.toLocaleString()}
-          </Typography>
-        </Paper>
+            <Typography
+              variant="h5"
+              sx={{
+                fontWeight: 700,
+                mt: 1,
+              }}
+            >
+              ${portfolioMetrics.currentValue.toLocaleString()}
+            </Typography>
+          </CardContent>
+        </Card>
 
-        <Paper sx={{ p: 2 }}>
-          <Typography
-            sx={{
-              color: "text.secondary",
-              mb: 1,
-            }}
-          >
-            Profit / Loss
-          </Typography>
+        <Card>
+          <CardContent>
+            <Typography variant="body2">Profit / Loss</Typography>
 
-          <Typography
-            variant="h6"
-            sx={{
-              fontWeight: 600,
-              color: profitLoss >= 0 ? "success.main" : "error.main",
-            }}
-          >
-            ${profitLoss.toLocaleString()}
-          </Typography>
-        </Paper>
+            <Typography
+              variant="h5"
+              sx={{
+                fontWeight: 700,
+                mt: 1,
+                color: profitLoss >= 0 ? "success.main" : "error.main",
+              }}
+            >
+              {profitLoss >= 0 ? "+" : "-"}$
+              {Math.abs(profitLoss).toLocaleString()}
+            </Typography>
+          </CardContent>
+        </Card>
 
-        <Paper sx={{ p: 2 }}>
-          <Typography
-            sx={{
-              color: "text.secondary",
-              mb: 1,
-            }}
-          >
-            P/L %
-          </Typography>
+        <Card>
+          <CardContent>
+            <Typography variant="body2">Return</Typography>
 
-          <Typography
-            variant="h6"
-            sx={{
-              fontWeight: 600,
-              color: profitLossPercentage >= 0 ? "success.main" : "error.main",
-            }}
-          >
-            {profitLossPercentage.toFixed(2)}%
-          </Typography>
-        </Paper>
+            <Typography
+              variant="h5"
+              sx={{
+                fontWeight: 700,
+                mt: 1,
+                color:
+                  profitLossPercentage >= 0 ? "success.main" : "error.main",
+              }}
+            >
+              {profitLossPercentage >= 0 ? "+" : ""}
+              {profitLossPercentage.toFixed(2)}%
+            </Typography>
+          </CardContent>
+        </Card>
       </Stack>
 
-      <Paper sx={{ p: 3 }}>
-        <Stack
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            gap: 2,
-          }}
-        >
-          <Typography variant="h6" sx={{ fontWeight: 600 }}>
-            Add Holding
-          </Typography>
-
-          <TextField
-            select
-            label="Coin"
-            value={coinId}
-            onChange={(event) => setCoinId(event.target.value)}
-            slotProps={{
-              select: {
-                native: true,
-              },
+      {/* Add Holding */}
+      <Card>
+        <CardContent>
+          <Typography
+            variant="h6"
+            sx={{
+              fontWeight: 600,
+              mb: 2,
             }}
           >
-            <option value="">Select a coin</option>
-
-            {data?.map((coin) => (
-              <option key={coin.id} value={coin.id}>
-                {coin.name}
-              </option>
-            ))}
-          </TextField>
-
-          <TextField
-            label="Quantity"
-            type="number"
-            value={quantity}
-            onChange={(event) => setQuantity(event.target.value)}
-          />
-
-          <Button
-            variant="contained"
-            onClick={handleAdd}
-            disabled={!selectedCoin || !quantity}
-          >
             Add Holding
-          </Button>
-        </Stack>
-      </Paper>
+          </Typography>
 
-      <Paper sx={{ p: 3 }}>
-        <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
-          Holdings
-        </Typography>
+          <Stack
+            sx={{
+              display: "grid",
+              gridTemplateColumns: {
+                xs: "1fr",
+                sm: "2fr 1fr auto",
+              },
+              gap: 2,
+              alignItems: "center",
+            }}
+          >
+            <TextField
+              select
+              label="Cryptocurrency"
+              value={coinId}
+              onChange={(event) => setCoinId(event.target.value)}
+              fullWidth
+              slotProps={{
+                select: {
+                  native: true,
+                },
+                inputLabel: {
+                  shrink: true,
+                },
+              }}
+            >
+              <option value="">Select a cryptocurrency</option>
+
+              {data?.map((coin) => (
+                <option key={coin.id} value={coin.id}>
+                  {coin.name} ({coin.symbol.toUpperCase()})
+                </option>
+              ))}
+            </TextField>
+
+            <TextField
+              label="Quantity"
+              type="number"
+              value={quantity}
+              onChange={(event) => setQuantity(event.target.value)}
+              slotProps={{
+                htmlInput: {
+                  min: 0,
+                  step: "any",
+                },
+              }}
+              fullWidth
+            />
+
+            <Button
+              variant="contained"
+              onClick={handleAdd}
+              disabled={!selectedCoin || !quantity}
+              sx={{
+                height: 56,
+              }}
+            >
+              Add Holding
+            </Button>
+          </Stack>
+
+          {selectedCoin && (
+            <Typography
+              variant="body2"
+              sx={{
+                mt: 1.5,
+                color: "text.secondary",
+              }}
+            >
+              Current price: ${selectedCoin.current_price.toLocaleString()}
+            </Typography>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Holdings */}
+      <Stack
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 1.5,
+        }}
+      >
+        <div>
+          <Typography
+            variant="h5"
+            sx={{
+              fontWeight: 700,
+            }}
+          >
+            Your Holdings
+          </Typography>
+
+          <Typography
+            variant="body2"
+            sx={{
+              mt: 0.5,
+            }}
+          >
+            {holdings.length} {holdings.length === 1 ? "asset" : "assets"} in
+            your portfolio
+          </Typography>
+        </div>
 
         {holdings.length === 0 ? (
-          <Typography sx={{ color: "text.secondary" }}>
-            No holdings yet.
-          </Typography>
+          <Paper
+            sx={{
+              p: 4,
+              textAlign: "center",
+            }}
+          >
+            <Typography
+              variant="h6"
+              sx={{
+                fontWeight: 600,
+                mb: 1,
+              }}
+            >
+              No holdings yet
+            </Typography>
+
+            <Typography variant="body2" color="text.secondary">
+              Add a cryptocurrency above to start building your portfolio.
+            </Typography>
+          </Paper>
         ) : (
-          holdings.map((holding) => {
-            const currentCoin = data?.find(
-              (coin) => coin.id === holding.coinId,
-            );
+          <Paper
+            sx={{
+              overflowX: "auto",
+            }}
+          >
+            <Stack
+              sx={{
+                minWidth: 700,
+              }}
+            >
+              {holdings.map((holding) => {
+                const currentCoin = data?.find(
+                  (coin) => coin.id === holding.coinId,
+                );
 
-            const currentValue =
-              holding.quantity * (currentCoin?.current_price ?? 0);
+                const currentValue =
+                  holding.quantity * (currentCoin?.current_price ?? 0);
 
-            const investedValue = holding.quantity * holding.averagePrice;
+                const investedValue = holding.quantity * holding.averagePrice;
 
-            const profitLoss = currentValue - investedValue;
+                const holdingProfit = currentValue - investedValue;
 
-            return (
-              <Stack
-                key={holding.coinId}
-                sx={{
-                  display: "flex",
-                  flexDirection: {
-                    xs: "column",
-                    sm: "row",
-                  },
-                  justifyContent: "space-between",
-                  alignItems: {
-                    xs: "flex-start",
-                    sm: "center",
-                  },
-                  gap: 2,
-                  py: 2,
-                  borderBottom: "1px solid",
-                  borderColor: "divider",
-                }}
-              >
-                <div>
-                  <Typography sx={{ fontWeight: 600 }}>
-                    {holding.name}
-                  </Typography>
+                return (
+                  <Stack
+                    key={holding.coinId}
+                    sx={{
+                      display: "grid",
+                      gridTemplateColumns: "2fr 1fr 1fr 1fr auto",
+                      gap: 2,
+                      alignItems: "center",
+                      p: 2,
+                      borderBottom: "1px solid",
+                      borderColor: "divider",
+                      "&:last-child": {
+                        borderBottom: 0,
+                      },
+                    }}
+                  >
+                    <Stack>
+                      <Typography
+                        sx={{
+                          fontWeight: 600,
+                        }}
+                      >
+                        {holding.name}
+                      </Typography>
 
-                  <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                    {holding.quantity} {holding.symbol.toUpperCase()}
-                  </Typography>
-                </div>
+                      <Typography variant="body2" color="text.secondary">
+                        {holding.symbol.toUpperCase()}
+                      </Typography>
+                    </Stack>
 
-                <Typography>${currentValue.toLocaleString()}</Typography>
+                    <Stack>
+                      <Typography variant="body2" color="text.secondary">
+                        Quantity
+                      </Typography>
 
-                <Typography
-                  sx={{
-                    fontWeight: 600,
-                    color: profitLoss >= 0 ? "success.main" : "error.main",
-                  }}
-                >
-                  {profitLoss >= 0 ? "+" : "-"}$
-                  {Math.abs(profitLoss).toLocaleString()}
-                </Typography>
+                      <Typography>{holding.quantity}</Typography>
+                    </Stack>
 
-                <Button
-                  variant="outlined"
-                  color="error"
-                  onClick={() => removeHolding(holding.coinId)}
-                >
-                  Remove
-                </Button>
-              </Stack>
-            );
-          })
+                    <Stack>
+                      <Typography variant="body2" color="text.secondary">
+                        Current Value
+                      </Typography>
+
+                      <Typography>${currentValue.toLocaleString()}</Typography>
+                    </Stack>
+
+                    <Stack>
+                      <Typography variant="body2" color="text.secondary">
+                        P/L
+                      </Typography>
+
+                      <Typography
+                        sx={{
+                          fontWeight: 600,
+                          color:
+                            holdingProfit >= 0 ? "success.main" : "error.main",
+                        }}
+                      >
+                        {holdingProfit >= 0 ? "+" : "-"}$
+                        {Math.abs(holdingProfit).toLocaleString()}
+                      </Typography>
+                    </Stack>
+
+                    <Button
+                      color="error"
+                      variant="text"
+                      onClick={() => removeHolding(holding.coinId)}
+                    >
+                      Remove
+                    </Button>
+                  </Stack>
+                );
+              })}
+            </Stack>
+          </Paper>
         )}
-      </Paper>
+      </Stack>
 
-      <PortfolioChart data={portfolioChartData} />
+      {/* Analytics */}
+      {portfolioChartData.length > 0 && (
+        <PortfolioChart data={portfolioChartData} />
+      )}
     </Stack>
   );
 }

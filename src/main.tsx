@@ -4,8 +4,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "@mui/material/styles";
 
 import App from "./App";
-import { theme } from "./theme/theme";
 import "./index.css";
+import theme from "./theme/theme";
 
 const queryClient = new QueryClient();
 

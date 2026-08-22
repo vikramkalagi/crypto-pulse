@@ -1,8 +1,38 @@
-import { AppBar, Box, Button, Toolbar, Typography } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
-import { Outlet } from "react-router-dom";
+import {
+  AppBar,
+  Box,
+  Button,
+  Toolbar,
+  Typography,
+} from "@mui/material";
+import {
+  Link as RouterLink,
+  Outlet,
+  useLocation,
+} from "react-router-dom";
+
+const navigation = [
+  {
+    label: "Market",
+    path: "/",
+  },
+  {
+    label: "Explorer",
+    path: "/coins",
+  },
+  {
+    label: "Watchlist",
+    path: "/watchlist",
+  },
+  {
+    label: "Portfolio",
+    path: "/portfolio",
+  },
+];
 
 function AppLayout() {
+  const location = useLocation();
+
   return (
     <Box
       sx={{
@@ -10,57 +40,119 @@ function AppLayout() {
         backgroundColor: "background.default",
       }}
     >
-      <AppBar position="static">
+      <AppBar
+        position="sticky"
+        elevation={0}
+        sx={{
+          backgroundColor: "background.paper",
+          color: "text.primary",
+          borderBottom: "1px solid",
+          borderColor: "divider",
+        }}
+      >
         <Toolbar
           sx={{
-            display: "flex",
-            gap: 1,
+            maxWidth: 1400,
+            width: "100%",
+            mx: "auto",
+            px: {
+              xs: 2,
+              md: 3,
+            },
+            minHeight: {
+              xs: 64,
+              md: 72,
+            },
           }}
         >
+          {/* Logo */}
           <Typography
-            variant="h6"
+            component={RouterLink}
+            to="/"
             sx={{
-              fontWeight: 600,
-              mr: 2,
+              fontSize: {
+                xs: "1.1rem",
+                md: "1.25rem",
+              },
+              fontWeight: 700,
+              color: "primary.main",
+              textDecoration: "none",
+              mr: {
+                xs: 2,
+                md: 5,
+              },
             }}
           >
             CryptoPulse
           </Typography>
 
-          <Button component={RouterLink} to="/" sx={{ color: "inherit" }}>
-            Market
-          </Button>
-
-          <Button component={RouterLink} to="/coins" sx={{ color: "inherit" }}>
-            Explorer
-          </Button>
-
-          <Button
-            component={RouterLink}
-            to="/watchlist"
-            sx={{ color: "inherit" }}
+          {/* Navigation */}
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: {
+                xs: 0.5,
+                md: 1,
+              },
+              overflowX: "auto",
+            }}
           >
-            Watchlist
-          </Button>
+            {navigation.map((item) => {
+              const isActive =
+                item.path === "/"
+                  ? location.pathname === "/"
+                  : location.pathname.startsWith(
+                      item.path,
+                    );
 
-          <Button
-            component={RouterLink}
-            to="/portfolio"
-            sx={{ color: "inherit" }}
-          >
-            Portfolio
-          </Button>
+              return (
+                <Button
+                  key={item.path}
+                  component={RouterLink}
+                  to={item.path}
+                  sx={{
+                    minWidth: "auto",
+                    px: {
+                      xs: 1,
+                      md: 1.5,
+                    },
+                    py: 1,
+                    color: isActive
+                      ? "primary.main"
+                      : "text.secondary",
+                    fontWeight: isActive
+                      ? 600
+                      : 500,
+                    borderRadius: 1.5,
+                    "&:hover": {
+                      backgroundColor: "action.hover",
+                      color: "primary.main",
+                    },
+                  }}
+                >
+                  {item.label}
+                </Button>
+              );
+            })}
+          </Box>
         </Toolbar>
       </AppBar>
 
+      {/* Page content */}
       <Box
         component="main"
         sx={{
           maxWidth: 1400,
           mx: "auto",
-          p: {
+          px: {
             xs: 2,
-            md: 3,
+            sm: 3,
+            md: 4,
+          },
+          py: {
+            xs: 3,
+            md: 4,
           },
         }}
       >

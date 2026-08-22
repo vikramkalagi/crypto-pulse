@@ -4,8 +4,10 @@ import { getMarketData } from "../services/marketApi";
 
 export function useMarketData() {
   return useQuery({
-    queryKey: ["market-data"],
+    queryKey: ["market"],
     queryFn: getMarketData,
-    refetchInterval: 60_000,
+    staleTime: 60 * 1000,
+    refetchOnWindowFocus: false,
+    retry: 1,
   });
 }

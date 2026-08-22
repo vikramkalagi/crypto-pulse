@@ -7,22 +7,33 @@ export interface CoinDetails {
   };
   market_cap_rank: number;
   market_data: {
-    current_price: {
-      usd: number;
-    };
-    market_cap: {
-      usd: number;
-    };
-    total_volume: {
-      usd: number;
-    };
-    price_change_percentage_24h: number | null;
+  current_price: {
+    usd: number;
   };
+
+  market_cap: {
+    usd: number;
+  };
+
+  total_volume: {
+    usd: number;
+  };
+
+  high_24h: {
+    usd: number;
+  };
+
+  low_24h: {
+    usd: number;
+  };
+
+  price_change_percentage_24h: number | null;
+};
 }
 
-const API_URL = "https://api.coingecko.com/api/v3";
+const API_URL = import.meta.env.VITE_API_URL;
 
-export async function getCoinDetails(coinId: string): Promise<CoinDetails> {
+export async function getCoinDetails(coinId: string | undefined): Promise<CoinDetails> {
   const response = await fetch(
     `${API_URL}/coins/${coinId}?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false`,
   );
@@ -39,7 +50,7 @@ export interface CoinHistory {
 }
 
 export async function getCoinHistory(
-  coinId: string,
+  coinId: string | undefined
 ): Promise<CoinHistory> {
   const response = await fetch(
     `${API_URL}/coins/${coinId}/market_chart?vs_currency=usd&days=7&interval=daily`,
